@@ -1,0 +1,19 @@
+# Planning Meeting — Grade 7 MAPEH (PE & Health), Term 3, Week 8
+## "Red River Valley III: Figure 3, the Full Dance, and the Fitness It Builds"
+
+**Present (all roles, one sitting):** Ilaw (planning), Tanghal (deck), Tanong (quiz), Sukat (summative/TOS), Lente (video), Guro (teacher tester), Bata (student tester), Siyasat (gate), desciple (chair).
+
+## Scope decisions
+- **Week anchor:** strand competency 4, third dance week (BOW Competency 9, Q4 L5 sub-topics 4–5): values inherent in the dance (revisited in performance) + fitness components developed; Figure 3 completes the dance. **Pacing: office-assigned pacing, for teacher approval.**
+- **Figure 3 (Verse 3), per the recorded Aquino-tradition source:** (a) lead · (b) circle — as before · (c) the LEFT-side dancers of each set cross diagonally to the opposite set (8 steps) · (d) the RIGHT-side dancers cross diagonally (8 steps) — each centre ends with NEW partners ("you lose your girl in the valley"). The full dance = Figures 1+2+3 (48 measures), repeatable as desired per the tradition.
+- **Fitness components (closed set, honestly tied to this dance):** cardiorespiratory endurance (sustained moderate dancing while SINGING — the breath demand is the dance's signature load) · muscular endurance (repeated stepping/turning across 48+ measures) · flexibility (turns, reaches in the star, posture ranges) · balance (swings and turns on small bases) · coordination (feet + hands + voice + partners simultaneously). Evidence thread: the LAS heart-rate procedure — resting pulse (Week 6 log) vs immediately-after-full-dance pulse vs 2-minute recovery pulse, recorded by each learner.
+- **Values in performance:** the six values revisited as performance qualities (bonding = set synchrony; tradition = accurate figures; love/longing = expressive singing; diversity = correct foreign form; fitness = measured; joy = visible). Societal wellness framing closes the dance unit.
+- **Sessions (2 × 50 min):** S1 — Figure 3 (the crossings; new-partner etiquette; full dance assembled F1–F3); S2 — The Fitness It Builds (components taught through the body; heart-rate records: before/after/recovery; full-dance performance run = PT).
+- **Performance task:** "The Full Valley" — each pair of sets performs the COMPLETE dance (Figures 1–3, Verses 1–3 sung), with costume elements, and each learner submits their heart-rate record (resting from Week 6 log · after-performance · recovery). Rubric from Competency 9's words (full-dance technique, sequence integrity across all three figures, singing/musicality, presentation: costume + values/teamwork), 4 criteria × 4 levels = 20 points. DO 015 basis stated (MAPEH PT 60%). This performance is also the material Week 9's showcase polishes.
+- **Grade 7 profile (supplied 2026-12-05) built in from the start:** demo-first crossings with taped diagonal lanes; the new-partner moment taught as an etiquette beat (greet your new partners — the dance's social skill); NON-READER ROUTE in notes; read-aloud assessments; BISAYA BRIDGE lines; pulse records kept on a picture-led log card (numbers only, partner-verified).
+
+## DepEd YouTube check (done BEFORE the deck, 2026-12-05)
+- As recorded for Weeks 6–7: no DepEd TV / MELC-based YouTube lesson for Q4 Lesson 5 was found; the exemplar's own video links remain cited in the ILAW for the teacher's optional use. Figure script per the Aquino-tradition lesson treatment (Week 6 addendum).
+
+## Siyasat's quality criteria (binding at the gate)
+Same eight criteria as Weeks 2–7's meetings. Dance-specific: Figure 3's crossings match the source (L-sides cross in block c, R-sides in block d, centres gain new partners); fitness components tied truthfully to the dance's actual demands (no invented calorie/health claims); heart-rate method unchanged from Week 6 (fingers, 15 s × 4); values quoted verbatim.

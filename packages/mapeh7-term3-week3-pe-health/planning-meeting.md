@@ -1,0 +1,20 @@
+# Planning Meeting — Grade 7 MAPEH (PE & Health), Term 3, Week 3
+## "Safe on the Road: Walking, Riding, and Riding Along"
+
+**Present (all roles, one sitting):** Ilaw (planning), Tanghal (deck), Tanong (quiz), Sukat (summative/TOS), Lente (video), Guro (teacher tester), Bata (student tester), Siyasat (gate), desciple (chair).
+
+## Scope decisions
+- **Week anchor:** strand competency 2, first half (BOW Competency 7): "Apply self-management skills and practices for road and water safety" — this week: **road safety** (DepEd Q4 Lesson 2, Week 3). Water safety is Week 4 (Q4 L3). **Pacing: office-assigned pacing, for teacher approval.**
+- **Content spine (closed set):** self-management as (a) **pedestrian** — pedestrian lanes/crosswalks, look left–right–left, no phone while crossing, sidewalks / walking facing traffic, being visible, obeying the traffic enforcer; (b) **passenger** — seat belt, sitting properly, not distracting the driver, getting off on the safe side after a full stop, children-on-motorcycles rules; (c) **cyclist** — helmet, hand signals, riding with the traffic flow, visibility, brake check; (d) **road dangers** in learner words — the three distractions (eyes off, hands off, mind off), drunk driving, fatigue, speeding (the Q4 Week 3 DLL's own content, reframed for non-drivers: learners as future drivers and as family influencers); (e) **five Philippine road laws in learner words** — RA 8750 Seat Belts · RA 10054 Motorcycle Helmet · RA 10586 Anti-Drunk and Drugged Driving · RA 10666 Children's Safety on Motorcycles · RA 10913 Anti-Distracted Driving.
+- **Local grounding:** Bislig's own roads — the national highway, tricycles and habal-habal, jeepney stops, crossing near the school at dismissal. Scenarios are Bislig scenarios, not generic city ones.
+- **Sessions (2 × 50 min):** S1 — On Foot and On Board (pedestrian + passenger self-management; danger-spot mapping of the learner's own route begins); S2 — Wheels and Laws (cyclist safety; distractions and dangers; the five laws; self-management commitments).
+- **Performance task:** "My Safe Route" — each learner maps their real route to school (drawing), marks its danger spots, and states the self-management practices they will apply at each spot (written, drawn-and-labeled, or oral). Rubric from Competency 7's own words, 4 criteria × 4 levels = 20 points. DO 015 basis stated (MAPEH PT 60%).
+- **Grade 7 profile (supplied 2026-12-05) built in from the start:** NON-READER ROUTE in deck notes, read-aloud notes on quiz + summative, BISAYA BRIDGE lines on hard-idea slides, movement beats every session (stand-and-practice crossing routine, arm-signal demos), demo-first instructions, settling inside the flows. Safety-critical routines (look left–right–left, hand signals) are demo-first and concrete.
+
+## DepEd YouTube check (done BEFORE the deck, 2026-12-05)
+Searches run: "DepEd TV MAPEH road safety water safety lesson Grade 7 YouTube"; "DepEd TV Grade 7 MAPEH PE Health first aid lesson MATATAG".
+- **No DepEd TV / MELC-based YouTube lesson on Q4 Lesson 2 (road safety) was found.** Results were the Q4 Week 3 DLL and teacher decks (Studocu/SlideShare), not a DepEd TV episode.
+- The week's spine is the official **DepEd Q4 Lesson 2 exemplar/DLL content for Week 3** (road safety: distractions, DUI dangers, national laws — per the DLL) reframed to the learners' three road roles, plus the five RA texts in learner words.
+
+## Siyasat's quality criteria (binding at the gate)
+Same eight criteria as Week 2's meeting (ILAW format + honest 50-min flows; deck ≥75 slides, ≥24pt, full notes pattern, standards verbatim; quiz 6/3/1 re-solved; summative 15/7/3 + TOS + 3-column key re-solved; PT from the competency's words with non-reader route; notes follow the deck with a separate teacher key; video 2 chapters, Taglish standard, Whisper-verified, gate + caption-diff both PASS 0 fails; Guro + Bata sims before the gate with every red flag fixed and recorded). Road-specific: every law stated accurately in learner words (RA number + what it requires); no invented penalties or fines; safety routines demo-first.

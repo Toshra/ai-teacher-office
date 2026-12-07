@@ -1,0 +1,27 @@
+# Simulation report — Bata (Student Tester)
+- **Package:** Grade 7 MAPEH (Music & Arts), Term 3, Week 8 — learner-facing files experienced: lesson-ppt.pptx text + notes (85 slides), student-notes.md, quiz.md, summative-test.md, video narration script (content_mapeh8.py, 32 segments).
+- **Class context:** Grade 7 MAPEH, Bislig City. Teacher-supplied profile (2026-12-05): hyper-active, very energetic majority; SOME learners (a group) cannot yet read; kid-to-teen transition mindset; Bisaya common language, English not solid, weak foundations. Personas run: **the class majority** (Bisaya-first, weak English/foundations, energetic), **the strong end of this class** (reads English with effort, settles faster), **the non-readers** (a group; every written step experienced as closed unless read aloud, demonstrated, or partner-carried).
+
+## RED FLAGS
+**None standing.** Two findings were fixed at build stage and are recorded here per rule 11:
+- **RF-1 (FIXED):** The word "formative" on the quiz could have been a hard unexplained word (rule 11b). The quiz header now explains it in plain words on the spot ("practice only — it helps the teacher see what to teach again"), and all three exit-check slides read "practice only — not graded."
+- **RF-2 (FIXED):** The trailer plan sheet as first sketched was a written worksheet — reading silently assumed for the non-reader group (rule 11e). The shipped design is **picture-led** (hook/star/heart/megaphone cues), planning is **oral-first** (groups say each part aloud before anything is marked), and a partner/scribe marks the sheet. The same route covers the final fix list (dictated or partner-scribed) and both tests (read-aloud administration notes on quiz + summative).
+
+## Vocabulary sweep (hard words, first use)
+Trailer (explained on the spot, deck S2 + video v13) · hook (explained on the spot, "the exciting first part that grabs attention") · preview (explained inside the trailer definition) · run-through (explained on the spot, deck S3 + video v23) · transition (explained on the spot, "the move between one group ending and the next starting") · showcase (used from Week 9 title; explained as "the real show" in context) · invitation/invite (demonstrated in Part 4 and the sentence starters) · formative (see RF-1) · integrative, symbolism, context, Feldman steps (spiral — re-taught in the deck's review slides before any test use). **No hard word is used unexplained in learner-facing material.**
+
+## Items — per level, answered from taught content only
+- **Quiz (10):** majority 9–10/10 · strong end 10/10 · non-readers (via read-aloud) 9–10/10. Item 10 (HOTS) has the longest stem; with the read-aloud administration it is answerable at all levels because Trailer A/B are described in the same words the deck taught.
+- **Summative (25):** majority 23–25/25 · strong end 25/25 · non-readers (via read-aloud) 22–25/25. Item 24 (HOTS) is the hardest stem; it is aimed above the majority and its key turns on two taught ideas (audience behavior + hooks), both re-taught in S3. No item at any level requires content the week did not teach; spiral items (13–15, 21) draw only on content the Week 8 deck re-teaches.
+
+## Video — per chapter, per level
+Narration is natural-teacher Taglish at the confirmed slow pace (TTS speed 100), low-vocabulary English, hard words explained on the spot. Ch. 1 (S1, 11 segments): production content is attention-positive for this class; the long viewer-test segment (v07) is the only seated stretch over ~1 minute and it ends in a group task — majority held. Ch. 2 (S2, 11 segments): trailer parts are chunked into 15-second beats with a timer game logic; majority and strong end held to the exit beat; non-readers experience the video aurally (captions closed to them — recorded as their standing experience of all video; the teacher's deck bridge lines and oral checks carry them). Ch. 3 (S3, 10 segments): procedural, short segments, no loss-point found before the exit beats.
+
+## Instructions — literal read + non-reader pass
+All activity instructions are short, ordered, and demo-first (teacher demos the trailer and a transition before groups start). Literal-read at majority level: no instruction leads to a wrong action; "cut the weakest moment — never the hook or title" was tested literally and lands correctly because "weakest" was taught in Week 7 as the lens language. Non-reader pass over every written step: deck (teacher reads aloud per NON-READER ROUTE on all 85 slides' notes) · WRITE THIS strips (partner-scribed route stated) · plan sheet (picture-led, oral-first — RF-2) · fix list (dictation route) · quiz + summative (read-aloud notes) · student notes (standing pair read/scribe routine printed at the top). **No step silently assumes reading in the shipped package.**
+
+## Language — Bisaya bridge (rule 14)
+BISAYA BRIDGE lines appear on 21 deck slides, including the standards/competency, trailer-rules, hook, and run-through slides. The video narration stays in the teacher's confirmed natural-teacher Taglish standard; the deck's Bisaya bridge lines are the pause-point move for the hardest ideas (trailer rules, hook, transition routine). No English-heavy stretch in learner-facing material is left without either simpler wording or a bridge line.
+
+## Untested scope
+Real learners' actual Week 6–7 knowledge; real reading spread beyond the aggregate profile; actual attention in the real room (simulation only, on the teacher's supplied profile — DO 003, no learner data used).

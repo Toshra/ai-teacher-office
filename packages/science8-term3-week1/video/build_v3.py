@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Lente v3 — Sineskwela / Matanglawin-style episode.
+Host = Teacher Reyn (cartoon model sheets): lab-coat Reyn for studio /
+discussion / Experiment-ko!, Explorer Reyn for the field segment.
+Animated scenes mixed with REAL deck visuals (slide-01 NASA Haiyan photo,
+slide-07 stage ladder, slide-08 typhoon diagram, slide-10 PAR map).
+Segment cards, Quiz Beebo thinking pauses, boxed burned-in captions,
+v2 music loop low under voice, final loudnorm."""
+import subprocess, os, re
+
+BASE = os.path.expanduser("~/workspace/teacher-office-trial/science8-term3-week1/video")
+SC = f"{BASE}/scenes3"
+SL = f"{BASE}/slides"
+A3 = f"{BASE}/audio3"
+N3 = f"{BASE}/narration3"
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+LEAD, TAIL, FPS = 0.5, 0.7, 30
+
+def dur(path):
+    out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+        "format=duration", "-of", "csv=p=0", path])
+    return float(out.strip())
+
+def ts(sec):
+    h = int(sec // 3600); m = int((sec % 3600) // 60); s = sec % 60
+    return f"{h:02d}:{m:02d}:{s:06.3f}".replace(".", ",")
+
+MOVES = [  # Ken Burns cycle (zoom start, zoom end, x drift, y drift)
+    (1.00, 1.12, 0.0, 0.0), (1.12, 1.00, 0.0, 0.0),
+    (1.08, 1.08, -0.03, 0.0), (1.08, 1.08, 0.03, 0.0),
+]
+
+srt, counter = [], 1
+def add_caption(start, end, text):
+    global counter
+    srt.append(f"{counter}\n{ts(start)} --> {ts(end)}\n{text}\n")
+    counter += 1
+
+def sentences_of(text):
+    return [s.strip() for s in re.split(r"(?<=[.?!])\s+", text) if s.strip()]
+
+def captions_for(text, t0, adur, lines=None):
+    """Sentence-proportional captions starting at t0 over adur seconds."""
+    parts = lines if lines else sentences_of(text)
+    total = sum(len(p) for p in parts) or 1
+    t = t0
+    for p in parts:
+        d = adur * (len(p) / total)
+        add_caption(t, t + d, p)
+        t += d
+
+seg_files, offset, move_i = [], 0.0, 0
+
+def kb_segment(img, audio_path, seg_len, lead=LEAD, atrim=None):
+    """One Ken Burns segment. audio_path None -> silent track."""
+    global move_i
+    frames = int(round(seg_len * FPS))
+    zs, ze, dx, dy = MOVES[move_i % 4]; move_i += 1
+    zexpr = f"{zs}+({ze}-{zs})*on/{frames}"
+    xexpr = f"iw/2-(iw/zoom/2)+({dx})*iw*on/{frames}"
+    yexpr = f"ih/2-(ih/zoom/2)+({dy})*ih*on/{frames}"
+    seg = f"{BASE}/seg3-{len(seg_files):02d}.mp4"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", img]
+    if audio_path:
+        cmd += ["-i", audio_path]
+    else:
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+    af = ""
+    if atrim:
+        af += f"atrim={atrim[0]}:{atrim[1]},asetpts=PTS-STARTPTS,"
+    if lead:
+        af += f"adelay={int(lead*1000)}|{int(lead*1000)},"
+    af += f"apad=whole_dur={seg_len}"
+    cmd += ["-filter_complex",
+            f"[0:v]scale=2560:1440,zoompan=z='{zexpr}':x='{xexpr}':y='{yexpr}'"
+            f":d={frames}:s=1280x720:fps={FPS},setsar=1[v];[1:a]{af}[a]",
+            "-map", "[v]", "-map", "[a]", "-t", str(seg_len),
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", seg]
+    subprocess.run(cmd, check=True)
+    seg_files.append(seg)
+    return seg
+
+def narrate(img, name, lead=LEAD, tail=TAIL):
+    """Standard narration segment: captions from narration3/<name>.txt."""
+    global offset
+    audio = f"{A3}/{name}.mp3"
+    ad = dur(audio)
+    seg_len = lead + ad + tail
+    kb_segment(img, audio, seg_len, lead=lead)
+    text = open(f"{N3}/{name}.txt").read().strip()
+    captions_for(text, offset + lead, ad)
+    print(f"{name}: audio {ad:.1f}s seg {seg_len:.1f}s @ {offset:.1f}s img={os.path.basename(img)}")
+    offset += seg_len
+
+def card(name, bg, lines, seg_len=2.0):
+    """Show-style segment title card (silent; music plays under it)."""
+    global offset
+    tf = f"{BASE}/card3-{name}.txt"
+    filters = []
+    for text, size, color, y in lines:
+        lf = f"{BASE}/card3-{name}-{len(filters)}.txt"
+        with open(lf, "w") as f: f.write(text)
+        filters.append(f"drawtext=fontfile={FONT}:textfile={lf}:fontcolor={color}"
+                       f":fontsize={size}:x=(w-text_w)/2:y={y}")
+    seg = f"{BASE}/seg3-{len(seg_files):02d}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error",
+        "-f", "lavfi", "-i", f"color=c={bg}:s=1280x720:r={FPS}",
+        "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+        "-vf", ",".join(filters), "-t", str(seg_len),
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", seg],
+        check=True)
+    seg_files.append(seg)
+    print(f"card {name}: {seg_len:.1f}s @ {offset:.1f}s")
+    offset += seg_len
+
+def silent_beat(img, seg_len, caption=None):
+    global offset
+    kb_segment(img, None, seg_len, lead=0)
+    if caption:
+        add_caption(offset + 0.2, offset + seg_len - 0.2, caption)
+    print(f"beat {os.path.basename(img)}: {seg_len:.1f}s @ {offset:.1f}s")
+    offset += seg_len
+
+R1 = f"{SC}/scene-r1-studio.png";  R2 = f"{SC}/scene-r2-ocean.png"
+R3 = f"{SC}/scene-r3-experiment.png"; R4 = f"{SC}/scene-r4-trivia.png"
+R5 = f"{SC}/scene-r5-quiz.png";    R6 = f"{SC}/scene-r6-thumbsup.png"
+R7 = f"{SC}/scene-r7-explorer.png"
+B = f"{SC}/scene-b.png"; D = f"{SC}/scene-d.png"; J = f"{SC}/scene-j.png"
+
+# ---------- Episode ----------
+card("title", "0x0B3954", [
+    ("SCIENCE EXPLORERS", 84, "0xFFD23F", 250),
+    ("with Teacher Reyn", 46, "white", 370),
+    ("Where Typhoons Are Born - Science 8 - Term 3 - Week 1", 30, "white", 450)], 2.5)
+narrate(B, "n01_kid")                                        # cold-open skit
+silent_beat(f"{SL}/slide-01.png", 5.0,
+            "REAL PHOTO: Typhoon Haiyan, seen from space (NASA, 2013)")
+narrate(R1, "n02_host_pop")                                  # host pop-in
+narrate(R1, "n03_intro")                                     # intro + objectives
+narrate(R2, "n04_disc1a")                                    # recipe pt 1
+narrate(D, "n05_disc1b")                                     # recipe pt 2 + birth
+card("alam1", "0xE8871E", [("ALAM N'YO BA?", 84, "white", 310)])
+narrate(R4, "n06_trivia1")                                   # trivia 1
+narrate(f"{SL}/slide-07.png", "n07_disc2a")                  # stages (real ladder)
+narrate(f"{SL}/slide-08.png", "n08_disc2b")                  # parts (real diagram)
+card("exp", "0x2E933C", [("EXPERIMENT-KO!", 84, "white", 310)])
+narrate(R3, "n09_exp")                                       # experiment-ko!
+
+# Discussion 3: one narration, two visuals (explorer field -> real PAR map)
+text10 = open(f"{N3}/n10_disc3.txt").read().strip()
+ad10 = dur(f"{A3}/n10_disc3.mp3")
+split_marker = "Now look at this red dashed line."
+idx = text10.index(split_marker)
+t_split = ad10 * (idx / len(text10))
+seg_a = LEAD + t_split
+kb_segment(R7, f"{A3}/n10_disc3.mp3", seg_a, lead=LEAD, atrim=(0, t_split))
+sents10 = sentences_of(text10)
+pre = [s for s in sents10 if text10.index(s) < idx]
+post = [s for s in sents10 if text10.index(s) >= idx]
+captions_for(" ".join(pre), offset + LEAD, t_split)
+print(f"n10a explorer: {seg_a:.1f}s @ {offset:.1f}s")
+offset += seg_a
+seg_b = (ad10 - t_split) + TAIL
+kb_segment(f"{SL}/slide-10.png", f"{A3}/n10_disc3.mp3", seg_b, lead=0,
+           atrim=(t_split, ad10))
+captions_for(" ".join(post), offset, ad10 - t_split)
+print(f"n10b PAR map: {seg_b:.1f}s @ {offset:.1f}s")
+offset += seg_b
+
+card("alam2", "0xE8871E", [("ALAM N'YO BA?", 84, "white", 310)])
+narrate(R4, "n11_trivia2")                                   # trivia 2
+card("music", "0x6C3483", [("MUSICAL BREAK", 76, "white", 280),
+                           ("Sing the recipe!", 38, "0xFFD23F", 390)])
+# chant with lyric-line captions
+audio = f"{A3}/n12_chant.mp3"; ad = dur(audio); seg_len = LEAD + ad + TAIL
+kb_segment(R1, audio, seg_len, lead=LEAD)
+LYRICS = ["Warm ocean, twenty-six point five!", "Moist air rising - the storm's alive!",
+          "A disturbance starts the show,", "Coriolis makes it flow,",
+          "Weak wind shear - let it grow!", "Depression! Storm! Typhoon! Go, go, go!"]
+captions_for("", offset + LEAD, ad, lines=LYRICS)
+print(f"n12_chant: audio {ad:.1f}s seg {seg_len:.1f}s @ {offset:.1f}s")
+offset += seg_len
+
+card("quiz", "0xC0392B", [("QUIZ BEEBO!", 84, "white", 310)])
+QUESTIONS = {
+    "n13_q1": "Q1: What is the fuel of a typhoon? - Think, explorers!",
+    "n15_q2": "Q2: Winds at 100 km/h - what stage is it? - Think, explorers!",
+    "n17_q3": "Q3: Eye or eyewall - which is more dangerous? - Think, explorers!",
+}
+for q, a in [("n13_q1", "n14_a1"), ("n15_q2", "n16_a2"), ("n17_q3", "n18_a3")]:
+    narrate(R5, q)
+    silent_beat(R5, 5.0, QUESTIONS[q])                       # thinking pause
+    narrate(R5, a)                                           # answer reveal
+narrate(R6, "n19_wrap")                                      # wrap-up + exit ticket
+narrate(J, "n20_bye")                                        # goodbye, calm coast
+
+# ---------- Assemble ----------
+with open(f"{BASE}/captions3.srt", "w") as f: f.write("\n".join(srt))
+with open(f"{BASE}/concat3.txt", "w") as f:
+    for s in seg_files: f.write(f"file '{s}'\n")
+joined = f"{BASE}/joined3.mp4"
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
+    "-i", f"{BASE}/concat3.txt", "-c", "copy", joined], check=True)
+
+mixed = f"{BASE}/mixed3.mp4"
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", joined,
+    "-stream_loop", "-1", "-i", f"{BASE}/music-loop.wav",
+    "-filter_complex", "[1:a]volume=0.10[mus];[0:a][mus]amix=inputs=2:duration=first:dropout_transition=0[a]",
+    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-ar", "44100", mixed], check=True)
+
+final = f"{BASE}/science8-term3-week1-typhoon-video-lesson-v3-sineskwela.mp4"
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mixed,
+    "-vf", "subtitles=" + f"{BASE}/captions3.srt" +
+           ":force_style='FontName=DejaVu Sans,FontSize=19,Bold=1,PrimaryColour=&HFFFFFF,"
+           "BackColour=&H90000000,BorderStyle=3,Outline=1,Shadow=0,Alignment=2,MarginV=64'",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p",
+    "-af", "loudnorm=I=-17:TP=-1.5:LRA=11", "-c:a", "aac", "-ar", "44100", final], check=True)
+print("TOTAL:", round(offset, 1), "s ->", final)

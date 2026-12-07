@@ -1,0 +1,18 @@
+# Bata Simulation Report — Grade 7 MAPEH, Term 3, Week 5 (Feldman's Four Steps)
+
+**Run at the checked stage, BEFORE the Siyasat gate, on the teacher-supplied Grade 7 profile (2026-12-05).** Personas: (a) the energetic class majority (Bisaya-first, English not solid, weak foundations); (b) the strong end of this class; (c) the non-reader group (learners who cannot yet read — a group, not one child), experiencing every step through the package's read-aloud/pair routes only. Instructions were read literally, at the struggling level.
+
+## Red flags and dispositions
+1. **RED FLAG (reading silently assumed — S3 oral route):** the first draft's main non-reader route ("say it to your teacher") silently assumed a one-teacher queue that cannot happen; a non-reader following the instruction literally would wait, unheard, and produce nothing. **FIXED (same fix as Guro flag 2):** dictation to the standing pair partner is now the primary route on the deck slide, in the ILAW, and in the PT; oral-to-teacher sits in pair-share/PT time. Deck notes carry NON-READER ROUTE on all 81 slides; quiz and summative carry read-aloud administration notes; student notes print the pair read/scribe routine at the top. **Per-step re-check after the fix: clean — no step in the package requires silent reading.**
+2. **RED FLAG (hard word unexplained):** "representative" — the competency's own word, used on the competency slide and in the PT — was nowhere glossed for this class. **FIXED in the deck:** the competency slide now carries "Representative piece = a piece that stands for its kind or group", and the word bank/PT language follows it. Vocabulary sweep otherwise clean: crescent (glossed "a thin curved moon"), cypress, embroidered, intentions, criteria, convention, sensory qualities, perceived, formal aspects, and TORNEO/tournament are each glossed in plain words at first use in the deck.
+3. **Bisaya-bridge check (rule 14):** the English-heaviest stretches are the four verbatim Feldman step definitions (S1–S2) and the Judgement supports list. **Disposition: FIXED for the deck** — BISAYA BRIDGE lines sit in the speaker notes of 25 slides, including every verbatim-definition slide, directing a Bisaya explanation + local example before returning to the English term. **For the video:** narration stays in the confirmed natural-teacher Taglish standard; the bridge is the teacher's pause-point move at the check-point segments, using those same deck lines — recorded here, not hidden.
+
+## Per-persona item answering (from taught content only)
+- **Quiz (10):** majority persona 9–10/10 (the Description/Analysis sort in item 9 is the only hesitation point, and the deck teaches that exact sort); strong end 10/10; non-reader group via read-aloud + pair route 9–10/10. No item unanswerable from taught content.
+- **Summative (25):** majority persona 23–25/25; strong end 25/25; non-reader group via read-aloud 22–25/25 (items 17–19, the step-sorting MOTS items, are the stretch — all three are taught with worked examples in deck and video). No item unanswerable from taught content.
+- **Exit checks:** all three sessions' exit checks can land orally; S3's judgement-with-evidence exit is the hardest and is exactly what the session demos — acceptable stretch, not a flag.
+
+## Attention run (strict, per profile)
+Movement/performance beats: S1 trap game + stand-and-swap pair practice; S2 group production with roles; S3 production block + standing pair swap. Longest seated stretch ≈ 12 minutes (S1 model+describe opening, broken by the trap game). No loss-point stretch found after the fixes.
+
+**Bata verdict: no unresolved red flags. All red flags fixed by the maker and re-simulated above.**

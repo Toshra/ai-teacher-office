@@ -1,0 +1,15 @@
+# Planning Meeting — Grade 12 CSS NC II (COC 4), Term 3, Week 1
+## "Plan and Prepare for Maintenance and Repair"
+
+**Present (all roles, one sitting):** Ilaw (planning), Tanghal (deck), Tanong (quiz), Sukat (summative/TOS), Lente (video), Guro (teacher tester), Bata (student tester), Siyasat (gate), desciple (chair).
+
+## Scope decisions
+- **Week anchor:** TESDA TR unit ELC724334 (COC 4 — Maintain and Repair Computer Systems and Networks), **Element 1: Plan and prepare for maintenance and repair** (criteria 1.1–1.5, read in full from the TR via the office roadmap's Session 100 deep dive). **Pacing: office-assigned pacing from the TR element sequence, for teacher approval.**
+- **Class (binding):** Grade 12 CSS, OLD K to 12 SHS curriculum, last batch under it; JDVP learners (no assessment fee out of pocket). **⚠️ The Grade 12 CSS class profile has NOT been supplied by the teacher.** No learner traits, reading levels, section, or class size are assumed anywhere in this package; tester simulations state this and judge only what can be judged without a profile.
+- **Sessions: 5 per week × 50 minutes** — following the COC 3 exam precedent (Days Taught 5/week). **Assumption, not yet confirmed by the teacher** — recorded in the package index.
+- **Content spine (closed set, all from the TR as read in the roadmap deep dive):** the five elements and all-critical evidence guide; Element 1's five criteria; the tool range (1.1–1.9) with the hot air station and LAN tester as COC 4-specific; the equipment range (bench, PSU equipment, multi-meter, calibrators, signal generator, oscilloscope, appropriate software); the materials range (3.1–3.6) and the four checks (count, type, rating, compatibility); OHS range (OH&S guidelines, Philippine environmental standards); the PPE range (6.1–6.4) with the wrist wrap as the CSS-specific item; the four-document paper trail (order → diagnostic report 2.11.1 → proposal report 2.11.2 → service report 5.6).
+- **Performance task:** "Ready Bench" — from a job order, the learner performs Element 1 end to end (plan, tool/device checks, materials check, system check against the order) and files the preparation record. Scored with a TESDA-style observable checklist mapped to 1.1–1.5 + rubric.
+- **Safety built in, not bolted on:** wrist-wrap-before-boards, soldering/hot-air discipline, meter-mode discipline (continuity on dead circuits, voltage on live ones), isolation before opening a unit.
+
+## Siyasat's quality criteria (binding at the gate)
+ILAW in the teacher's format with honest 50-minute flows (45 + 5 pre-lesson); deck ≥75 slides, ≥24pt, SAY/ASK/POINT AT notes + WRITE THIS on every slide; quiz 6/3/1 and summative 18/9/3 re-solved from taught content only; PT is a demonstrated skill against the TR performance criteria with tools/materials and safety steps; video 5 chapters (one per session), SHS-register narration, every segment Whisper-verified, scripted gate + caption word-diff both PASS with 0 missing/0 extra; Guro + Bata sims before the gate with every red flag fixed or explicitly recorded; every package file states the class-profile and sessions assumptions honestly.
